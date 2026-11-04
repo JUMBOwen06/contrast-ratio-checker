@@ -36,7 +36,7 @@ def get_contrast_ratio(lum1, lum2):
 
     ratio = (lighter + 0.05) / (darker + 0.05)
 
-    return f"{ratio:.2f}:1"
+    return ratio
 
 
 # Main program
@@ -49,5 +49,17 @@ second = input("Enter your second hex colour (include '#'): ")
 
 L1 = get_relative_luminance(first)
 L2 = get_relative_luminance(second)
+r = get_contrast_ratio(L1, L2)
 
-print("\nContrast Ratio:", get_contrast_ratio(L1, L2))
+print(f"\nContrast Ratio: {r:.2f}:1")
+
+if r >= 7:
+    print("WACG AAA Compliant")
+elif r >= 4.5:
+    print("WACG AA Compliant")
+else:
+    print("Fail")
+
+
+
+
