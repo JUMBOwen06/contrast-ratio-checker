@@ -49,10 +49,15 @@ def get_contrast_ratio(lum1, lum2):
     return ratio
 
 
-# Main program
-print("\n======================================")
-print("       Contrast Ratio Checker")
-print("======================================\n")
+def get_wcag_level(ratio, aa_min, aaa_min):
+    """Return the WCAG level a ratio meets, given the AA and AAA minimums."""
+    if ratio >= aaa_min:
+        return "WCAG AAA Compliant"
+    elif ratio >= aa_min:
+        return "WCAG AA Compliant"
+    else:
+        return "Fail"
+
 
 def ask_for_luminance(prompt):
     """Keep asking until the user enters a valid hex colour."""
@@ -63,18 +68,20 @@ def ask_for_luminance(prompt):
             print("Please enter a hex colour like #1a2b3c or #fff.")
 
 
-L1 = ask_for_luminance("Enter your first hex colour (e.g. #1a2b3c): ")
-L2 = ask_for_luminance("Enter your second hex colour (e.g. #fff): ")
-r = get_contrast_ratio(L1, L2)
+# Main program (skipped when this file is imported)
+if __name__ == "__main__":
+    print("\n======================================")
+    print("       Contrast Ratio Checker")
+    print("======================================\n")
 
-print(f"\nContrast Ratio: {r:.2f}:1")
+    L1 = ask_for_luminance("Enter your first hex colour (e.g. #1a2b3c): ")
+    L2 = ask_for_luminance("Enter your second hex colour (e.g. #fff): ")
+    r = get_contrast_ratio(L1, L2)
 
-if r >= 7:
-    print("WACG AAA Compliant")
-elif r >= 4.5:
-    print("WACG AA Compliant")
-else:
-    print("Fail")
+    print(f"\nContrast Ratio: {r:.2f}:1")
+    print(f"Normal text: {get_wcag_level(r, 4.5, 7)}")
+    # WCAG large text is 18pt+ regular or 14pt+ bold
+    print(f"Large text:  {get_wcag_level(r, 3, 4.5)}")
 
 
 
