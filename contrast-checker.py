@@ -1,4 +1,4 @@
-# Contrast ratio checker for hackathon 2 - CSCI 1170
+# Contrast ratio checker
 def linearize_rgb(color):
     """Convert an sRGB channel (0-255) to linear RGB."""
     c = color / 255
@@ -13,10 +13,20 @@ def get_relative_luminance(hex_code):
     """Calculate the relative luminance of a hex colour."""
     rgb = []
 
+    # The '#' is optional, so remove it before reading the channels
+    hex_code = hex_code.strip().lstrip("#")
+
+    # Expand shorthand like 'fff' to 'ffffff'
+    if len(hex_code) == 3:
+        hex_code = "".join(ch * 2 for ch in hex_code)
+
+    if len(hex_code) != 6 or not all(ch in "0123456789abcdefABCDEF" for ch in hex_code):
+        raise ValueError(f"'{hex_code}' is not a valid hex colour")
+
     # Convert hexadecimal channels to decimal RGB
-    rgb.append(int(hex_code[1:3], 16))
-    rgb.append(int(hex_code[3:5], 16))
-    rgb.append(int(hex_code[5:7], 16))
+    rgb.append(int(hex_code[0:2], 16))
+    rgb.append(int(hex_code[2:4], 16))
+    rgb.append(int(hex_code[4:6], 16))
 
     # Linearize RGB channels
     r = linearize_rgb(rgb[0])
@@ -44,11 +54,17 @@ print("\n======================================")
 print("       Contrast Ratio Checker")
 print("======================================\n")
 
-first = input("Enter your first hex colour (include '#'): ")
-second = input("Enter your second hex colour (include '#'): ")
+def ask_for_luminance(prompt):
+    """Keep asking until the user enters a valid hex colour."""
+    while True:
+        try:
+            return get_relative_luminance(input(prompt))
+        except ValueError:
+            print("Please enter a hex colour like #1a2b3c or #fff.")
 
-L1 = get_relative_luminance(first)
-L2 = get_relative_luminance(second)
+
+L1 = ask_for_luminance("Enter your first hex colour (e.g. #1a2b3c): ")
+L2 = ask_for_luminance("Enter your second hex colour (e.g. #fff): ")
 r = get_contrast_ratio(L1, L2)
 
 print(f"\nContrast Ratio: {r:.2f}:1")
