@@ -68,7 +68,7 @@ def ask_for_luminance(prompt):
             print("Please enter a hex colour like #1a2b3c or #fff.")
 
 
-# Main program (skipped when this file is imported)
+# Main program
 if __name__ == "__main__":
     print("\n======================================")
     print("       Contrast Ratio Checker")
