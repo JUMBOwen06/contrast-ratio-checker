@@ -33,6 +33,8 @@ def get_relative_luminance(hex_code):
     g = linearize_rgb(rgb[1])
     b = linearize_rgb(rgb[2])
 
+    print(r,g,b)
+
     # Calculate relative luminance
     luminance = (0.2126 * r) + (0.7152 * g) + (0.0722 * b)
 
@@ -82,6 +84,8 @@ if __name__ == "__main__":
     print(f"Normal text: {get_wcag_level(r, 4.5, 7)}")
     # WCAG large text is 18pt+ regular or 14pt+ bold
     print(f"Large text:  {get_wcag_level(r, 3, 4.5)}")
+
+    #1.1602304710270739
 
 
 
