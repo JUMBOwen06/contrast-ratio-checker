@@ -109,5 +109,7 @@ function myFunctionVar() {
     let aaa_veri = WCAG_level(r, 3, 4.5);
 
     console.log(aa_veri, aaa_veri);
-    document.getElementById("compliance").textContent = aa_veri + aaa_veri;
+    document.getElementById("normal-text").textContent = aa_veri;
+
+    document.getElementById("large-text").textContent = aaa_veri;
 }

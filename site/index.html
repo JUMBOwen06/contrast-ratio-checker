@@ -9,41 +9,61 @@
     <script src="js/main.js" defer></script>
 </head>
 
+
 <body>
-    <header class="site-header">
-        <section>
-            <h1>Contrast Checker</h1>
-            <p class="tag-line">Ensure your colors meet WACG Standards</p>
+    <div class="page">
+        <header class="site-header">
+            <section class="intro">
+                <h1>Contrast Checker</h1>
 
-            <p><strong>Only accepts hex codes for now</strong></p>
-        </section>
-    </header>
+                <p class="lede">Ensure your colors meet WACG Standards</p>
 
-
-<main class="content">
-    <form>
-        <label for="l1">Color 1</label><br>
-        <input type="text" id="l1" name="l1"><br>
-
-        <label for="l2">Color 2</label><br>
-        <input type="text" id="l2" name="l2"><br>
-
-        <!-- Button not submit, fixes reload on submit -->
-        <button type="button" id="submit">Check contrast</button>
-
-    </form>
-
-    <p id="result"></p>
-    <p id="compliance"></p>
-</main>
+                <p><strong>Only accepts hex codes for now</strong></p>
+            </section>
+        </header>
 
 
-    <footer>
-        <p>&copy; November 2026 Owen Fugger. All rights reserved</p>
-        <ul class="footer-links">
-            <li><a href="https://github.com/JUMBOwen06" target="_blank">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank"> LinkedIn</a></li>
-        </ul>
-    </footer>
+        <main class="content">
+            <section id="contrast-form">
+                <form id="input-feilds">
+                    <label for="l1">Color 1</label><br>
+                    <input type="text" id="l1" name="l1"><br>
+
+                    <label for="l2">Color 2</label><br>
+                    <input type="text" id="l2" name="l2"><br>
+
+                    <!-- Button not submit, fixes reload on submit -->
+                    <button type="button" id="submit">Check contrast</button>
+                </form>
+            
+                <h3>Result</h3>
+                <p id="result">Please submit your hexcodes, the answer will go here</p>
+
+                <h3>WCAG Compliance</h3>
+                <p id="normal-text">Please submit your hexcodes, the answer will go here</p>
+                <p id="large-text">Please submit your hexcodes, the answer will go here</p>
+            </section>
+
+
+
+            <section id="about-this">
+                <h2 class="section-label">About this project</h2>
+                <div class="section-body">
+                    <p>This program was written as a tool for people to check their contrast ratios for their website.</p>
+                </div>
+            </section>
+        </main>
+
+
+
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+        </footer>
+    </div>
 </body>
 </html>
