@@ -32,18 +32,19 @@
                     <label for="l2">Color 2</label><br>
                     <input type="text" id="l2" name="l2"><br>
 
-                    <!-- Button not submit, fixes reload on submit -->
-                    <button type="button" id="submit">Check contrast</button>
+                    <!-- Submit so Enter works, main.js stops the page reload -->
+                    <button type="submit" id="submit">Check contrast</button>
                 </form>
-            
-                <h3>Result</h3>
+
+                <!-- aria-live: screen readers announce new results -->
+                <div aria-live="polite">
+                <h2>Result</h2>
                 <p id="result">Please submit your hexcodes, the answer will go here</p>
 
-                <h3>WCAG Compliance</h3>
-                <p>Normal text</p>
+                <h2>WCAG Compliance</h2>
                 <p id="normal-text">Please submit your hexcodes, the answer will go here</p>
-                <p>Large text</p>
                 <p id="large-text">Please submit your hexcodes, the answer will go here</p>
+                </div>
             </section>
 
 

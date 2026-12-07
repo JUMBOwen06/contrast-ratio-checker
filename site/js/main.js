@@ -8,8 +8,6 @@ function linearize_rgb(color) {
     }
 }
 
-
-
 function get_relative_luminance(code) {
     let rgb = [];
 
@@ -31,8 +29,6 @@ function get_relative_luminance(code) {
     let r = linearize_rgb(rgb[0]);
     let g = linearize_rgb(rgb[1]);
     let b = linearize_rgb(rgb[2]);
-    
-    //console.log(r,g,b)
 
     let luminance = (0.2126 * r) + (0.7152 * g) + (0.0722 * b);
 
@@ -62,18 +58,6 @@ function contrast_ratio(lum1, lum2) {
     return ratio;
 }
 
-// Constant loop until a good answer is given
-function ask_for_luminance() {
-    while (True) {
-        try {
-            return get_relative_luminance(input(prompt))
-        } catch (TypeError) {
-            console.log("Error ")
-        }
-    }
-}
-
-
 
 function WCAG_level(ratio, aa_min, aaa_min) {
     if (ratio >= aaa_min) {
@@ -85,24 +69,18 @@ function WCAG_level(ratio, aa_min, aaa_min) {
     }
 }
 
+document.getElementById("input-feilds").addEventListener("submit", check_contrast);
 
-/*
-const code = "#eee";
-linearize_rgb();
-get_relative_luminance(code);
-*/
+function check_contrast(event) {
+    event.preventDefault();  // stop the form reloading the page
 
-
-document.getElementById("submit").addEventListener("click", myFunctionVar);
-
-function myFunctionVar() {
-    let L1 = document.getElementById("l1").value;
-    let L2 = document.getElementById("l2").value;
-    let hex1, hex2;
+    let hex1 = document.getElementById("l1").value;
+    let hex2 = document.getElementById("l2").value;
+    let lum1, lum2;
 
     try {
-        hex1 = get_relative_luminance(L1);
-        hex2 = get_relative_luminance(L2);
+        lum1 = get_relative_luminance(hex1);
+        lum2 = get_relative_luminance(hex2);
     } catch (error) {
         // Show the problem instead of a NaN result
         document.getElementById("result").textContent = error.message;
@@ -112,16 +90,13 @@ function myFunctionVar() {
     }
 
 
-    let r = contrast_ratio(hex1, hex2);
-    console.log(r);
+    let ratio = contrast_ratio(lum1, lum2);
 
-    document.getElementById("result").textContent = r.toFixed(2) + ":1";
+    document.getElementById("result").textContent = ratio.toFixed(2) + ":1";
 
-    let aa_veri = WCAG_level(r, 4.5, 7);
-    let aaa_veri = WCAG_level(r, 3, 4.5);
+    let normal_level = WCAG_level(ratio, 4.5, 7);
+    let large_level = WCAG_level(ratio, 3, 4.5);
 
-    console.log(aa_veri, aaa_veri);
-    document.getElementById("normal-text").textContent = aa_veri;
-
-    document.getElementById("large-text").textContent = aaa_veri;
+    document.getElementById("normal-text").textContent = "Normal text: " + normal_level;
+    document.getElementById("large-text").textContent = "Large text (18pt+, or 14pt+ bold): " + large_level;
 }
