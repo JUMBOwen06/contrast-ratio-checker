@@ -43,7 +43,7 @@ function contrast_ratio(lum1, lum2) {
 
     let lighter = 0;
     let darker = 0;
-    
+
     if (lum1 >= lum2) {
         lighter = lum1;
         darker = lum2;
@@ -70,11 +70,22 @@ function ask_for_luminance() {
 
 
 
+function WCAG_level(ratio, aa_min, aaa_min) {
+    if (ratio >= aaa_min) {
+        return "WCAG AAA Compliant";
+    } else if (ratio >= aa_min) {
+        return "WCAG AA Compliant";
+    } else {
+        return "Fail";   
+    }
+}
 
+
+/*
 const code = "#eee";
 linearize_rgb();
 get_relative_luminance(code);
-
+*/
 
 
 document.getElementById("submit").addEventListener("click", myFunctionVar);
@@ -92,5 +103,11 @@ function myFunctionVar() {
     let r = contrast_ratio(hex1, hex2);
     console.log(r);
 
-    document.getElementById("result").textContent = "submitted!";
+    document.getElementById("result").textContent = r;
+
+    let aa_veri = WCAG_level(r, 4.5, 7);
+    let aaa_veri = WCAG_level(r, 3, 4.5);
+
+    console.log(aa_veri, aaa_veri);
+    document.getElementById("compliance").textContent = aa_veri + aaa_veri;
 }

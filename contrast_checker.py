@@ -85,7 +85,6 @@ if __name__ == "__main__":
     # WCAG large text is 18pt+ regular or 14pt+ bold
     print(f"Large text:  {get_wcag_level(r, 3, 4.5)}")
 
-    #1.1602304710270739
 
 
 

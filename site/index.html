@@ -14,6 +14,8 @@
         <section>
             <h1>Contrast Checker</h1>
             <p class="tag-line">Ensure your colors meet WACG Standards</p>
+
+            <p><strong>Only accepts hex codes for now</strong></p>
         </section>
     </header>
 
@@ -26,10 +28,13 @@
         <label for="l2">Color 2</label><br>
         <input type="text" id="l2" name="l2"><br>
 
-        <input id="submit" type="submit" value="Submit">
+        <!-- Button not submit, fixes reload on submit -->
+        <button type="button" id="submit">Check contrast</button>
+
     </form>
 
     <p id="result"></p>
+    <p id="compliance"></p>
 </main>
 
 
