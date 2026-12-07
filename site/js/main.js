@@ -11,14 +11,19 @@ function linearize_rgb(color) {
 
 
 function get_relative_luminance(code) {
-    rgb = [];
+    let rgb = [];
 
     let hex_code = strip(code);
     
     if (hex_code.length === 3) {
         hex_code = hex_code.split("").map(ch => ch + ch).join("");
     }
-    
+
+    // parseInt ignores bad characters ("1g" reads as 1), so check the whole code first
+    if (!/^[0-9a-f]{6}$/i.test(hex_code)) {
+        throw new Error("Please enter a hex colour like #1a2b3c or #fff.");
+    }
+
     rgb.push(parseInt(hex_code.slice(0, 2), 16));
     rgb.push(parseInt(hex_code.slice(2, 4), 16));
     rgb.push(parseInt(hex_code.slice(4, 6), 16));
@@ -36,7 +41,7 @@ function get_relative_luminance(code) {
 
 
 function strip(str) {
-  return str.replace("#", '');
+  return str.trim().replace(/^#/, '');
 } 
 
 function contrast_ratio(lum1, lum2) {
@@ -92,18 +97,25 @@ document.getElementById("submit").addEventListener("click", myFunctionVar);
 
 function myFunctionVar() {
     let L1 = document.getElementById("l1").value;
-    console.log(L1);
-    let hex1 = get_relative_luminance(L1);
-    
     let L2 = document.getElementById("l2").value;
-    console.log(L2);
-    let hex2 = get_relative_luminance(L2);
+    let hex1, hex2;
+
+    try {
+        hex1 = get_relative_luminance(L1);
+        hex2 = get_relative_luminance(L2);
+    } catch (error) {
+        // Show the problem instead of a NaN result
+        document.getElementById("result").textContent = error.message;
+        document.getElementById("normal-text").textContent = "";
+        document.getElementById("large-text").textContent = "";
+        return;
+    }
 
 
     let r = contrast_ratio(hex1, hex2);
     console.log(r);
 
-    document.getElementById("result").textContent = r;
+    document.getElementById("result").textContent = r.toFixed(2) + ":1";
 
     let aa_veri = WCAG_level(r, 4.5, 7);
     let aaa_veri = WCAG_level(r, 3, 4.5);
