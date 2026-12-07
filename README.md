@@ -6,6 +6,8 @@ The tool converts hexadecimal colour codes into linear RGB, calculates their rel
 
 The project started as a Python command-line prototype (`contrast_checker.py`). The webpage in `site/` is now the main tool, with the same logic rewritten in JavaScript.
 
+![The contrast checker webpage showing #fff and #000 with a 21.00:1 ratio, AAA compliant for normal and large text](docs/screenshot.png)
+
 ## Features
 
 - Accepts hex codes with or without `#`, including 3-digit shorthand like `#fff`
@@ -22,6 +24,7 @@ site/
   css/styles.css Styling (matches my portfolio site)
   js/main.js     Contrast calculations and page updates
 contrast_checker.py  Original Python command-line prototype
+docs/screenshot.png  Screenshot used in this README
 ```
 
 ## How It Works

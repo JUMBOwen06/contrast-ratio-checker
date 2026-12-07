@@ -55,7 +55,123 @@ h1, h2, h3 {
 
 #contrast-form h2 {
     font-size: 1.2rem;
+    margin: 0 0 0.5rem;
+}
+
+/* ---------- Checker form ---------- */
+
+.checker-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.field label {
+    font-weight: 600;
+}
+
+.field input {
+    font: inherit;
+    font-family: var(--mono);
+    padding: 0.6rem 0.75rem;
+    color: var(--ink);
+    background-color: #fff;
+    border: 1px solid var(--muted);  /* muted keeps the border above 3:1 (WCAG 1.4.11) */
+    border-radius: 6px;
+}
+
+.field input::placeholder {
+    color: var(--muted);
+}
+
+.field input:focus-visible {
+    outline-offset: 1px;
+}
+
+.hint {
+    grid-column: 1 / -1;
     margin: 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.checker-form button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font: inherit;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    color: var(--paper);
+    background-color: var(--accent);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.checker-form button:hover {
+    background-color: var(--accent-dark);
+}
+
+/* ---------- Results ---------- */
+
+.results {
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    background-color: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+}
+
+.results .ratio {
+    font-family: var(--mono);
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.results .ratio.error {
+    font-family: var(--sans);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.results p:last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- About ---------- */
+
+#about-this h3 {
+    font-size: 1.05rem;
+    margin: 1.5rem 0 0.4rem;
+}
+
+.sources {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+}
+
+.sources li {
+    margin-bottom: 0.25rem;
+}
+
+.disclaimer {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+@media (max-width: 30rem) {
+    .checker-form {
+        grid-template-columns: 1fr;
+    }
 }
 
 p {

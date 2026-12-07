@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contrast ratio checker for WACG standards">
+    <meta name="description" content="Contrast ratio checker for WCAG standards">
     <title>Contrast Ratio Checker | Owen Fugger</title>
     <link rel="stylesheet" href="css/styles.css">
     <script src="js/main.js" defer></script>
@@ -16,34 +16,40 @@
             <section class="intro">
                 <h1>Contrast Checker</h1>
 
-                <p class="lede">Ensure your colors meet WACG Standards</p>
-
-                <p><strong>Only accepts hex codes for now</strong></p>
+                <p class="lede">Ensure your colors meet WCAG Standards</p>
             </section>
         </header>
 
 
         <main class="content">
             <section id="contrast-form">
-                <form id="input-feilds">
-                    <label for="l1">Color 1</label><br>
-                    <input type="text" id="l1" name="l1"><br>
+                <form id="input-fields" class="checker-form">
+                    <div class="field">
+                        <label for="l1">Color 1</label>
+                        <input type="text" id="l1" name="l1" placeholder="#1a2b3c"
+                               aria-describedby="hex-hint" autocomplete="off" spellcheck="false">
+                    </div>
 
-                    <label for="l2">Color 2</label><br>
-                    <input type="text" id="l2" name="l2"><br>
+                    <div class="field">
+                        <label for="l2">Color 2</label>
+                        <input type="text" id="l2" name="l2" placeholder="#fff"
+                               aria-describedby="hex-hint" autocomplete="off" spellcheck="false">
+                    </div>
+
+                    <p id="hex-hint" class="hint">Hex codes only, with or without #, e.g. #1a2b3c or #fff.</p>
 
                     <!-- Submit so Enter works, main.js stops the page reload -->
-                    <button type="submit" id="submit">Check contrast</button>
+                    <button type="submit">Check contrast</button>
                 </form>
 
                 <!-- aria-live: screen readers announce new results -->
-                <div aria-live="polite">
-                <h2>Result</h2>
-                <p id="result">Please submit your hexcodes, the answer will go here</p>
+                <div class="results" aria-live="polite">
+                    <h2>Result</h2>
+                    <p id="result" class="ratio">&mdash;</p>
 
-                <h2>WCAG Compliance</h2>
-                <p id="normal-text">Please submit your hexcodes, the answer will go here</p>
-                <p id="large-text">Please submit your hexcodes, the answer will go here</p>
+                    <h2>WCAG Compliance</h2>
+                    <p id="normal-text">Normal text: &mdash;</p>
+                    <p id="large-text">Large text: &mdash;</p>
                 </div>
             </section>
 
@@ -52,7 +58,37 @@
             <section id="about-this">
                 <h2 class="section-label">About this project</h2>
                 <div class="section-body">
-                    <p>This program was written as a tool for people to check their contrast ratios for their website.</p>
+                    <h3>What is WCAG?</h3>
+                    <p>
+                        The Web Content Accessibility Guidelines (WCAG) are the international standard
+                        for making websites accessible to people with disabilities. They are published by
+                        the <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">W3C Web Accessibility Initiative</a>.
+                    </p>
+                    <p>
+                        Two of the guidelines cover text contrast: <em>1.4.3 Contrast (Minimum)</em> sets the AA level
+                        and <em>1.4.6 Contrast (Enhanced)</em> sets the AAA level. Good contrast helps people with
+                        low vision or color vision deficiency, and anyone reading a screen in bright light.
+                    </p>
+
+                    <h3>Why I made this</h3>
+                    <p>
+                        I wanted a quick way to check my own color choices while designing websites, and to
+                        understand how the contrast ratio is actually calculated. It started as a Python
+                        command-line prototype, which I then rewrote in JavaScript to make this webpage.
+                    </p>
+
+                    <h3>Sources</h3>
+                    <ul class="sources">
+                        <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG overview</a> (W3C)</li>
+                        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">Understanding 1.4.3 Contrast (Minimum)</a> (W3C)</li>
+                        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">Understanding 1.4.6 Contrast (Enhanced)</a> (W3C)</li>
+                        <li><a href="https://www.w3.org/TR/WCAG22/#dfn-relative-luminance">Relative luminance definition</a>, the formula this tool uses (W3C)</li>
+                    </ul>
+
+                    <p class="disclaimer">
+                        WCAG is created and maintained by the W3C. This is an independent project and is not
+                        affiliated with or endorsed by the W3C.
+                    </p>
                 </div>
             </section>
         </main>
